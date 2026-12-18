@@ -208,6 +208,15 @@ Developed as a Final Year B.Tech Computer Science & Engineering Project.
 
 ---
 
+👨‍💻 Contributors
+
+Developed by the project team as part of the Final Year B.Tech Computer Science & Engineering curriculum.
+
+Project: Gather – Group Flight Booking Platform
+
+---
+
+
 ## 📄 License
 
 This project is developed for educational and academic purposes.
