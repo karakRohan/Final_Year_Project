@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f4f0" />
+    <meta name="description" content="Find a group. Share the fare. Gather makes collective flight booking simple." />
+    <title>Gather — Fly together. Pay less.</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Gather home">
+        <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>gather<span class="wordmark-period">.</span></span>
+        <span class="brand-caption">COLLECTIVE AIRFARE</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#groups">Open groups <span class="nav-count" id="open-groups-nav-count">04</span></a>
+        <a href="#how-it-works">How it works</a>
+        <a class="nav-account" id="account-link" href="#account-dialog">Create account</a>
+        <a class="nav-cta" id="create-group-link" href="#create-group-dialog">Create a group <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero page-grid" aria-labelledby="hero-title">
+        <div class="ambient-field" aria-hidden="true">
+          <canvas class="globe-canvas" id="globe-canvas"></canvas>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A better way to book, together <span class="eyebrow-rule"></span> INDIA</p>
+          <h1 id="hero-title">The best fare<br />is the one<br /><em>you share.</em></h1>
+          <div class="hero-bottomline">
+            <p>Join travellers on the same route. Reach the group threshold. Fly for less.</p>
+            <a class="text-link" href="#search">Find your flight <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-index"><span>01</span><span class="index-line"></span><span>COLLECTIVE BOOKING</span></div>
+        </div>
+
+        <div class="hero-visual" aria-label="Illustration of travellers connecting on a shared Mumbai to Delhi flight">
+          <div class="visual-topline"><span>ROUTE STUDY / 001</span><span>MOVE TO TILT · DRAG TO ORBIT</span></div>
+          <div class="route-graphic" aria-label="Illustrated connection between Mumbai and Delhi">
+            <svg class="route-map" viewBox="0 0 480 345" role="img" aria-label="Dotted line between Mumbai and Delhi">
+              <path class="map-line map-line-light" d="M21 73H459M21 145H459M21 217H459M21 289H459M77 24V321M185 24V321M294 24V321M402 24V321" />
+              <path class="route-path" d="M109 250C149 240 156 202 207 197C261 190 264 123 313 119C355 115 357 83 397 75" />
+              <circle class="route-node route-node-start" cx="109" cy="250" r="7" />
+              <circle class="route-node route-node-mid" cx="207" cy="197" r="5" />
+              <circle class="route-node route-node-mid" cx="313" cy="119" r="5" />
+              <circle class="route-node route-node-end" cx="397" cy="75" r="8" />
+              <path class="plane-mark" d="M0-8 2-1 9 2 9 4 2 2 1 8 0 9 -1 2 -8 4 -8 2 -1-1Z" transform="translate(264 161) rotate(-42)" />
+            </svg>
+            <div class="map-label label-bom"><span class="map-code">BOM</span><span>MUMBAI</span></div>
+            <div class="map-label label-del"><span class="map-code">DEL</span><span>NEW DELHI</span></div>
+            <div class="map-side-note">ONE ROUTE.<br />MORE ROOM<br />TO SAVE.</div>
+            <div class="traveller-cluster" aria-label="Three travellers have joined">
+              <span>+3</span><span class="traveller-dot">●</span><span class="traveller-dot">●</span><span class="traveller-dot">●</span>
+            </div>
+          </div>
+          <div class="visual-bottomline"><span>SHARED DESTINATION</span><span class="visual-distance">1,149 KM <b>↗</b></span></div>
+        </div>
+      </section>
+
+      <section class="search-section" id="search" aria-labelledby="search-title">
+        <div class="section-kicker"><span>01 / SEARCH</span><span>START WITH A ROUTE</span></div>
+        <div class="search-heading-row">
+          <h2 id="search-title">Where are we going?</h2>
+          <p>Search once. Find your people.</p>
+        </div>
+        <form class="flight-search" id="flight-search">
+          <label class="search-field search-origin">
+            <span class="field-label">FROM</span>
+            <select id="origin" name="origin">
+              <option value="">Any city</option>
+              <option value="BOM">Mumbai (BOM)</option>
+              <option value="DEL">New Delhi (DEL)</option>
+              <option value="BLR">Bengaluru (BLR)</option>
+              <option value="GOI">Goa (GOI)</option>
+              <option value="CCU">Kolkata (CCU)</option>
+              <option value="HYD">Hyderabad (HYD)</option>
+              <option value="MAA">Chennai (MAA)</option>
+              <option value="PNQ">Pune (PNQ)</option>
+            </select>
+          </label>
+          <button class="swap-button" type="button" aria-label="Swap origin and destination">↔</button>
+          <label class="search-field search-destination">
+            <span class="field-label">TO</span>
+            <select id="destination" name="destination">
+              <option value="">Any city</option>
+              <option value="BOM">Mumbai (BOM)</option>
+              <option value="DEL">New Delhi (DEL)</option>
+              <option value="BLR">Bengaluru (BLR)</option>
+              <option value="GOI">Goa (GOI)</option>
+              <option value="CCU">Kolkata (CCU)</option>
+              <option value="HYD">Hyderabad (HYD)</option>
+              <option value="MAA">Chennai (MAA)</option>
+              <option value="PNQ">Pune (PNQ)</option>
+            </select>
+          </label>
+          <label class="search-field search-date">
+            <span class="field-label">TRAVEL DATE</span>
+            <input id="travel-date" name="date" type="date" />
+          </label>
+          <label class="search-field search-travellers">
+            <span class="field-label">TRAVELLERS</span>
+            <select id="travellers" name="travellers" aria-label="Number of travellers">
+              <option value="1">1 traveller</option>
+              <option value="2">2 travellers</option>
+              <option value="3">3 travellers</option>
+              <option value="4">4 travellers</option>
+              <option value="5">5 travellers</option>
+              <option value="6">6 travellers</option>
+              <option value="7">7 travellers</option>
+              <option value="8">8 travellers</option>
+              <option value="9">9 travellers</option>
+            </select>
+          </label>
+          <button class="search-submit" type="submit">Find a group <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="search-footnote"><span class="tiny-red-dot"></span> Prototype fares are illustrative. Search and joining are demo interactions.</p>
+      </section>
+
+      <section class="groups-section" id="groups" aria-labelledby="groups-title">
+        <div class="section-kicker"><span>02 / OPEN GROUPS</span><span id="active-groups-count">04 ROUTES ACTIVE</span></div>
+        <div class="groups-heading-row">
+          <div>
+            <p class="overline">GOOD THINGS HAPPEN IN COMPANY</p>
+            <h2 id="groups-title">Find your flight <em>mates.</em></h2>
+          </div>
+          <p class="groups-intro">Same city pair. Same travel day.<br />A fare that gets better together.</p>
+        </div>
+        <div class="groups-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter group requests">
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All groups <span id="all-count">04</span></button>
+            <button class="filter-chip" type="button" data-filter="close" aria-pressed="false">Almost there</button>
+            <button class="filter-chip" type="button" data-filter="soon" aria-pressed="false">Leaving soon</button>
+          </div>
+          <button class="clear-search" id="clear-search" type="button" hidden>Clear search <span aria-hidden="true">×</span></button>
+        </div>
+        <div class="search-result-note" id="search-result-note" aria-live="polite"></div>
+        <div class="group-grid" id="group-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-index">00</span>
+          <h3>No group on this route. <em>Not yet.</em></h3>
+          <p>Try a nearby date or explore another city pair.</p>
+          <button class="text-link-button" id="reset-search" type="button">See all open groups <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="groups-foot"><span>FARES ARE INDICATIVE AND MAY CHANGE</span><span>ALL PRICES IN INR · PER PERSON</span></div>
+      </section>
+
+      <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+        <div class="section-kicker"><span>03 / THE IDEA</span><span>SMALL STEPS, SHARED SAVINGS</span></div>
+        <div class="how-heading-grid">
+          <h2 id="how-title">Good fares<br />travel <em>together.</em></h2>
+          <p>Gather brings people headed the same way into one fare request. When enough travellers join, the group can unlock a better price.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><span class="step-symbol" aria-hidden="true">↗</span><h3>Choose a route</h3><p>Search your city pair and travel day. Pick an open group or start a new request.</p><span class="step-rule"></span></article>
+          <article class="step-card"><span class="step-number">02</span><span class="step-symbol step-symbol-people" aria-hidden="true">•••</span><h3>Bring your people</h3><p>Join travellers on the same flight window. Watch the group progress move together.</p><span class="step-rule"></span></article>
+          <article class="step-card"><span class="step-number">03</span><span class="step-symbol" aria-hidden="true">₹</span><h3>Unlock the group fare</h3><p>When the threshold is reached, everyone gets the shared fare details before booking.</p><span class="step-rule"></span></article>
+        </div>
+        <div class="how-foot"><span>MADE FOR TRAVELLERS IN INDIA</span><span class="how-arrow" aria-hidden="true">↓</span></div>
+      </section>
+
+      <section class="bottom-cta" aria-label="Search open group fares">
+        <span class="cta-marker">G / 04</span>
+        <p>Same way. Better together.</p>
+        <a href="#search">Search open groups <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-wordmark" href="#top">gather<span>.</span></a>
+      <span>COLLECTIVE AIRFARE, CONSIDERED.</span>
+      <span>DEMO EXPERIENCE <span class="tiny-red-dot"></span> INDIA</span>
+    </footer>
+
+    <dialog class="group-dialog feature-dialog" id="account-dialog" aria-labelledby="account-dialog-title">
+      <button class="dialog-close" id="account-dialog-close" type="button" aria-label="Close account dialog">×</button>
+      <div class="dialog-kicker"><span>GATHER PROFILE</span><span>DEMO ACCOUNT</span></div>
+      <h2 class="dialog-title" id="account-dialog-title">Create your account.</h2>
+      <p class="feature-intro" id="account-dialog-intro">Save a local demo profile to create a group. No password is collected.</p>
+      <form class="feature-form" id="account-form">
+        <label class="feature-field"><span>YOUR NAME</span><input id="account-name" name="name" type="text" autocomplete="name" maxlength="60" required /></label>
+        <label class="feature-field"><span>EMAIL ADDRESS</span><input id="account-email" name="email" type="email" autocomplete="email" maxlength="120" required /></label>
+        <p class="feature-note">Front-end demo only. Your name and email stay in this browser; no password or server account is created.</p>
+        <button class="join-button" type="submit">Create demo account <span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="account-state" id="account-state" hidden>
+        <div class="account-detail"><span>NAME</span><strong id="account-profile-name"></strong></div>
+        <div class="account-detail"><span>EMAIL</span><strong id="account-profile-email"></strong></div>
+        <button class="join-button" id="account-create-group" type="button">Create a group <span aria-hidden="true">↗</span></button>
+        <button class="text-link-button" id="account-reset" type="button">Clear demo profile</button>
+      </div>
+    </dialog>
+
+    <dialog class="group-dialog feature-dialog" id="create-group-dialog" aria-labelledby="create-group-title">
+      <button class="dialog-close" id="create-group-close" type="button" aria-label="Close create group dialog">×</button>
+      <div class="dialog-kicker"><span>NEW FARE REQUEST</span><span>CREATE A GROUP</span></div>
+      <h2 class="dialog-title" id="create-group-title">Start a group.</h2>
+      <p class="feature-intro">Set a route and a shared fare target. Your demo request will appear in Open groups.</p>
+      <form class="feature-form" id="create-group-form">
+        <label class="feature-field"><span>FROM</span><select id="create-origin" name="origin" required>
+          <option value="">Choose a city</option><option value="BOM">Mumbai (BOM)</option><option value="DEL">New Delhi (DEL)</option><option value="BLR">Bengaluru (BLR)</option><option value="GOI">Goa (GOI)</option><option value="CCU">Kolkata (CCU)</option><option value="HYD">Hyderabad (HYD)</option><option value="MAA">Chennai (MAA)</option><option value="PNQ">Pune (PNQ)</option>
+        </select></label>
+        <label class="feature-field"><span>TO</span><select id="create-destination" name="destination" required>
+          <option value="">Choose a city</option><option value="BOM">Mumbai (BOM)</option><option value="DEL">New Delhi (DEL)</option><option value="BLR">Bengaluru (BLR)</option><option value="GOI">Goa (GOI)</option><option value="CCU">Kolkata (CCU)</option><option value="HYD">Hyderabad (HYD)</option><option value="MAA">Chennai (MAA)</option><option value="PNQ">Pune (PNQ)</option>
+        </select></label>
+        <label class="feature-field"><span>TRAVEL DATE</span><input id="create-date" name="date" type="date" required /></label>
+        <label class="feature-field"><span>GROUP TARGET</span><input id="create-threshold" name="threshold" type="number" min="2" max="40" value="10" required /></label>
+        <label class="feature-field"><span>GROUP FARE TARGET · INR</span><input id="create-fare" name="fare" type="number" min="500" max="100000" step="100" placeholder="e.g. 5,900" required /></label>
+        <p class="feature-note">Prototype only. This request is saved in this browser and does not book a flight.</p>
+        <button class="join-button" type="submit">Create group request <span aria-hidden="true">↗</span></button>
+      </form>
+    </dialog>
+
+    <dialog class="group-dialog" id="group-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Close group details">×</button>
+      <div class="dialog-kicker"><span>GROUP FARE REQUEST</span><span id="dialog-id">G / 01</span></div>
+      <div id="dialog-content"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
+
+
+
+<!-- npx.cmd --yes http-server . -a 127.0.0.1 -p 8000 -->
